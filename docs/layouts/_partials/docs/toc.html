@@ -1,0 +1,45 @@
+{{- /*
+  hugo-book v0.16.0's partial, with one change (marked below): a page can set
+  tocStartLevel in its front matter to start its table of contents at another heading
+  level than hugo.toml's [markup.tableOfContents] (2). render-pipeline.md sets 1, so its
+  "# Part N" sections are listed, as they were under MkDocs. The end level stays 3.
+  Compare with hugo-book's file when updating it.
+*/ -}}
+{{ partial "docs/inject/toc-before" . }}
+{{- /* Changed: tocStartLevel. */ -}}
+{{ with .Params.tocStartLevel }}{{ $.Fragments.ToHTML (int .) 3 false }}{{ else }}{{ .TableOfContents }}{{ end }}
+{{ partial "docs/inject/toc-after" . }}
+
+{{ with (.Scratch.Get "bookBacklinks") | uniq }}
+<div class="flex book-toc-section">
+<svg class="book-icon">{{ partial "docs/icon" "incoming" }}</svg>
+<nav class="flex">
+  <ul>
+  {{ range . }}
+    <li>
+    <a href="{{ .RelPermalink }}">
+      {{- partial "docs/title" .Page -}}
+    </a>
+    </li>
+  {{ end }}
+  </ul>
+</nav>
+</div>
+{{ end }}
+
+{{ with (.Scratch.Get "bookLinks") | uniq }}
+<div class="flex book-toc-section">
+<svg class="book-icon">{{ partial "docs/icon" "outgoing" }}</svg>
+<nav class="flex">
+  <ul>
+  {{ range . }}
+  <li>
+    <a href="{{ .RelPermalink }}">
+      {{- partial "docs/title" .Page -}}
+    </a>
+  </li>
+  {{ end }}
+  </ul>
+</nav>
+</div>
+{{ end }}

@@ -44,11 +44,12 @@ jobs:
 
       # The theme (hugo-book) and the shared doug.sh look (doug-sh-docs) are
       # Hugo modules, pinned in docs/go.mod and docs/go.sum. Hugo needs Go to
-      # fetch them.
+      # fetch them. No Go cache: Hugo keeps modules in its own cache, not
+      # GOMODCACHE, so setup-go's would be empty; the two modules are small.
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: docs/go.mod
-          cache-dependency-path: docs/go.sum
+          cache: false
 
       # From the release tarball, checksum-verified, rather than a third-party
       # action. The standard build is enough; the site uses no SASS.

@@ -36,7 +36,8 @@
     {{- end -}}
     {{- $lines = $lines | append $line -}}
   {{- end -}}
-  {{- delimit $lines "\n" -}}
+  {{- /* safeHTML: the text is Markdown for the page to render, not HTML to escape. */ -}}
+  {{- delimit $lines "\n" | safeHTML -}}
 {{- else -}}
   {{- errorf "changelog shortcode: CHANGELOG.md not found (hugo.toml mounts ../CHANGELOG.md at assets/CHANGELOG.md), in %s" $.Page.File.Path -}}
 {{- end -}}
