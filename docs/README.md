@@ -64,8 +64,11 @@ hugo mod get github.com/alex-shpak/hugo-book@vX.Y.Z
 
 Commit `go.mod` and `go.sum`, run `make docs-build`, and read both projects' release
 notes first. For a new hugo-book version, also compare
-`layouts/_partials/docs/links/portable-link.html` and `layouts/_partials/docs/toc.html`
-with hugo-book's own files of those names, which they copy.
+`layouts/_partials/docs/links/portable-link.html`, `layouts/_partials/docs/toc.html`
+and `layouts/_markup/render-codeblock-mermaid.html` with hugo-book's own files of those
+names, which they copy. The Mermaid hook leaves out hugo-book's script tags;
+`layouts/_partials/docs/inject/content-after.html` adds them to a page with a diagram.
+(From the hook, they were lost on a page whose summary contains its diagram.)
 
 ## Deployment
 
