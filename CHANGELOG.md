@@ -19,6 +19,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `make docs-build` preview and build the site (see `docs/README.md`), and CI builds it
   and checks its links and anchors (`scripts/check-docs-links.py`) on pull requests.
 
+### Fixed
+
+- **The architecture diagram's links open their pages.** Clicking a stage in the
+  docs' pipeline diagram went to a missing page (`/architecture/transcription/`);
+  the links now go to the stage's own page, and the four detection passes, which
+  had no working link, each open their section of the detection page.
+
 ## [0.4.0] - 2026-06-14
 
 ### Changed

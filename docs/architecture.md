@@ -49,12 +49,15 @@ flowchart TD
 
     OUT -.->|"erm validate"| VAL["check duration / no-filler / A&sol;V sync<br/><code>validate.validate_output</code>"]
 
-    click ASR "transcription/"
-    click DET "detection/"
-    click REF "render-pipeline/"
-    click MODE "render-pipeline/"
-    click FLOOR "denoise-and-room-tone/"
-    click MUX "video-render/"
+    click ASR "../transcription/"
+    click P1 "../detection/#pass-1--word-list-match-fillerspy"
+    click P2 "../detection/#pass-2--gap-fillers-detectpydetect_gap_fillers"
+    click P3 "../detection/#pass-3--intra-word-fillers-detectpydetect_intraword_fillers"
+    click P4 "../detection/#pass-4--overlong-words-detectpydetect_overlong_words"
+    click REF "../render-pipeline/"
+    click MODE "../render-pipeline/"
+    click FLOOR "../denoise-and-room-tone/"
+    click MUX "../video-render/"
 ```
 
 The detectors only ever **propose** cuts; everything after refinement is about
