@@ -1,9 +1,0 @@
-{{- /*
-  hugo-book v0.16.0's hook, without its script tags: those are added once per page by
-  layouts/_partials/docs/inject/content-after.html. hugo-book adds them from here, the
-  first time the page renders a diagram. When the page summary (the meta description)
-  includes the diagram, that is the summary's render, whose HTML is stripped, so the
-  page itself never loaded Mermaid (architecture.md). Compare with hugo-book's file
-  when updating it.
-*/ -}}
-<pre class="mermaid">{{ .Inner | htmlEscape | safeHTML -}}</pre>

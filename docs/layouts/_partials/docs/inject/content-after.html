@@ -1,5 +1,0 @@
-{{- /* Mermaid's scripts, on a page whose content has a diagram. See
-       layouts/_markup/render-codeblock-mermaid.html. */ -}}
-{{- if strings.Contains .Content `<pre class="mermaid">` -}}
-  {{- partial "docs/shortcodes/mermaid" . -}}
-{{- end -}}
