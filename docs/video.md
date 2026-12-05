@@ -1,6 +1,8 @@
 ---
 title: Working with video
 weight: 3
+movedAnchors:
+  working-with-video: "video/"
 ---
 
 `erm` was built for audio, but it handles video inputs too — either pulling the

@@ -1,6 +1,8 @@
 ---
 title: 'Tuning & workflow'
 weight: 1
+movedAnchors:
+  usage-guide-deciding-and-iterating: "usage/"
 ---
 
 A practical guide to running `erm` well: which settings to pick up front, and how

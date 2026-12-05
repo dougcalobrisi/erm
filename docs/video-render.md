@@ -1,6 +1,8 @@
 ---
 title: 'Video render & A/V sync'
 weight: 5
+movedAnchors:
+  video-render--av-sync-videopy: "video-render/"
 ---
 
 This is the last stage of the pipeline, and it runs only with `--video`. The

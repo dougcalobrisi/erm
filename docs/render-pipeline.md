@@ -1,6 +1,8 @@
 ---
 title: Render pipeline
 weight: 4
+movedAnchors:
+  render-pipeline-boundaries--splices--modes--spacing: "render-pipeline/"
 ---
 
 Once the four detectors (see [detection.md](detection.md)) have produced a list

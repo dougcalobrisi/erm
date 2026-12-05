@@ -1,6 +1,8 @@
 ---
 title: Detection
 weight: 3
+movedAnchors:
+  detection-the-four-pass-filler-pipeline: "detection/"
 ---
 
 This documents how `erm` decides *what* to cut — the four detectors that run

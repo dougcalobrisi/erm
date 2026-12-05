@@ -1,6 +1,8 @@
 ---
 title: Transcription
 weight: 7
+movedAnchors:
+  transcription-whisper-the-verbatim-prompt-and-device-fallback: "transcription/"
 ---
 
 Transcription is the front of the pipeline: `faster-whisper` produces the

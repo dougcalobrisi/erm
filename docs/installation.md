@@ -1,6 +1,8 @@
 ---
 title: Installation
 weight: 20
+movedAnchors:
+  installation: "installation/"
 ---
 
 `erm` is a local command-line tool. Nothing leaves your machine — no API keys,

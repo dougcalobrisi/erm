@@ -1,6 +1,8 @@
 ---
 title: 'Concepts & glossary'
 weight: 2
+movedAnchors:
+  concepts--glossary: "concepts/"
 ---
 
 The [stage docs](architecture.md#the-five-stage-docs) each explain one part of

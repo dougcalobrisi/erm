@@ -1,6 +1,8 @@
 ---
 title: Changelog
 weight: 3
+movedAnchors:
+  changelog: "changelog/"
 ---
 
 > [!NOTE]

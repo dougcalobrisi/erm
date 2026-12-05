@@ -1,6 +1,8 @@
 ---
 title: Architecture overview
 weight: 1
+movedAnchors:
+  architecture-overview: "architecture/"
 ---
 
 This is the map of how `erm` is put together — start here, then follow the links

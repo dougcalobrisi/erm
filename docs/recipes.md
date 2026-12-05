@@ -1,6 +1,8 @@
 ---
 title: Recipes
 weight: 2
+movedAnchors:
+  recipes-command-lines-for-common-jobs: "recipes/"
 ---
 
 Copy-paste starting points for the situations that come up most. Each one notes

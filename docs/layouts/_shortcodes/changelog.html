@@ -3,9 +3,40 @@
   at assets/CHANGELOG.md. Call it as {{% changelog %}} so its headings are part of the
   page (anchors, table of contents). Its first line, "# Changelog", is left out: the
   page's front-matter title is already its H1. The build fails if the file is missing.
+
+  Every release repeats the same "### Added" / "### Changed" headings, so their ids
+  are numbered. This gives them the ids the MkDocs site published: a released
+  section's heading is "changed", then "changed_1", "changed_2" down the file, counted
+  over released sections only. A heading under "## [Unreleased]" is
+  "unreleased-changed", so entries added there do not take over the ids of a release.
 */}}
 {{- with resources.Get "CHANGELOG.md" -}}
-  {{- .Content | replaceRE `\A# [^\n]*\n+` "" -}}
+  {{- $markdown := .Content | replaceRE `\A# [^\n]*\n+` "" -}}
+  {{- $inUnreleased := false -}}
+  {{- $inFence := false -}}
+  {{- $timesSeen := dict -}}
+  {{- $lines := slice -}}
+  {{- range split $markdown "\n" -}}
+    {{- $line := . -}}
+    {{- if hasPrefix $line "```" -}}
+      {{- $inFence = not $inFence -}}
+    {{- else if and (not $inFence) (hasPrefix $line "## ") -}}
+      {{- $inUnreleased = findRE `(?i)^## \[?unreleased` $line | len | lt 0 -}}
+    {{- else if and (not $inFence) (hasPrefix $line "### ") -}}
+      {{- $slug := strings.TrimPrefix "### " $line | strings.TrimSpace | anchorize -}}
+      {{- $headingId := "" -}}
+      {{- if $inUnreleased -}}
+        {{- $headingId = printf "unreleased-%s" $slug -}}
+      {{- else -}}
+        {{- $count := index $timesSeen $slug | default 0 -}}
+        {{- $headingId = cond (eq $count 0) $slug (printf "%s_%d" $slug $count) -}}
+        {{- $timesSeen = merge $timesSeen (dict $slug (add $count 1)) -}}
+      {{- end -}}
+      {{- $line = printf "%s {#%s}" (strings.TrimRight " " $line) $headingId -}}
+    {{- end -}}
+    {{- $lines = $lines | append $line -}}
+  {{- end -}}
+  {{- delimit $lines "\n" -}}
 {{- else -}}
   {{- errorf "changelog shortcode: CHANGELOG.md not found (hugo.toml mounts ../CHANGELOG.md at assets/CHANGELOG.md), in %s" $.Page.File.Path -}}
 {{- end -}}

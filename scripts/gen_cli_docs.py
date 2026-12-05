@@ -14,9 +14,12 @@ from erm.cli import _build_remove_parser, _build_validate_parser
 
 # Front matter must open the file. The site prints `title` as the page's H1, so
 # the page has no "# CLI reference" of its own; `weight` is its place in the menu.
+# movedAnchors sends old links to that heading's id (#cli-reference) to the page.
 FRONT_MATTER = """---
 title: CLI reference
 weight: 1
+movedAnchors:
+  cli-reference: "cli-reference/"
 ---"""
 
 BANNER = (

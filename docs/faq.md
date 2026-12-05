@@ -1,6 +1,8 @@
 ---
 title: FAQ
 weight: 2
+movedAnchors:
+  faq: "faq/"
 ---
 
 Short answers with pointers to the deeper docs.
