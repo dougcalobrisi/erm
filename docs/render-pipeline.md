@@ -1,4 +1,11 @@
-# Render pipeline: boundaries → splices → modes → spacing
+---
+title: Render pipeline
+# Its "# Part N" headings are listed in the table of contents (layouts/_partials/docs/toc.html).
+tocStartLevel: 1
+weight: 4
+movedAnchors:
+  render-pipeline-boundaries--splices--modes--spacing: "render-pipeline/"
+---
 
 Once the four detectors (see [detection.md](detection.md)) have produced a list
 of raw cut spans, the render pipeline turns them into audio. In order:

@@ -1,4 +1,9 @@
-# Working with video
+---
+title: Working with video
+weight: 3
+movedAnchors:
+  working-with-video: "video/"
+---
 
 `erm` was built for audio, but it handles video inputs too — either pulling the
 clean audio out, or rendering a tightened picture that stays in sync. This page

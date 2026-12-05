@@ -1,0 +1,139 @@
+# Hugo config for the erm documentation site.
+#
+# Built here and hosted by GitHub Pages, but served to readers at
+# doug.sh/docs/erm/, which proxies that origin. baseURL is the canonical public
+# URL and is deliberately not overridden at build time by the workflow.
+# `hugo server` overrides it locally, so previews work regardless.
+baseURL = "https://doug.sh/docs/erm/"
+title = "erm"
+
+# Keep page URLs as they are (MkDocs served usage.md at /usage/).
+disablePathToLower = true
+
+# No tag or category pages: the site has none, and MkDocs did not make them.
+disableKinds = ["taxonomy", "term"]
+
+# Heading ids match GitHub's slugs (and MkDocs' pymdownx.slugs.slugify with
+# case=lower), so the cross-references written for GitHub resolve on the site too.
+[markup.goldmark.parser]
+  autoHeadingIDType = "github"
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.highlight]
+  noClasses = false
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
+
+# The pages of a menu group keep the flat URL they had under MkDocs.
+[permalinks.page]
+  usage-guides = "/:contentbasename/"
+  reference = "/:contentbasename/"
+  internals = "/:contentbasename/"
+
+[params]
+  BookTheme = "auto"
+  BookSection = "/"
+  BookEditLink = "https://github.com/dougcalobrisi/erm/edit/main/docs/{{ .Path }}"
+  BookPortableLinks = "error"
+  BookToC = true
+
+# mkdocs.yml's nav opened with "Home".
+[[menu.before]]
+  name = "Home"
+  pageRef = "/"
+  weight = 1
+
+# mkdocs.yml's extra.social links.
+[[menu.after]]
+  name = "erm on GitHub"
+  url = "https://github.com/dougcalobrisi/erm"
+  weight = 10
+[[menu.after]]
+  name = "erm on PyPI"
+  url = "https://pypi.org/project/erm/"
+  weight = 20
+[[menu.after]]
+  name = "Introducing erm (blog post)"
+  url = "https://doug.sh/posts/erm-a-local-cli-that-strips-ums-uhs-and-erms-from-speech/"
+  weight = 30
+
+# The shared doug.sh docs look over hugo-book, both pinned in go.mod. The
+# component comes first so its files win.
+[module]
+  [[module.imports]]
+    path = "github.com/dougcalobrisi/doug-sh-docs"
+  [[module.imports]]
+    path = "github.com/alex-shpak/hugo-book"
+
+  # The pages stay in docs/ itself, where GitHub shows them and the repo's own
+  # links (README, AGENTS.md, skills) point. Each is mounted at its place in the
+  # menu: top level, or one of the groups in sections/.
+  [[module.mounts]]
+    source = "sections"
+    target = "content"
+  [[module.mounts]]
+    source = "index.md"
+    target = "content/_index.md"
+  [[module.mounts]]
+    source = "installation.md"
+    target = "content/installation.md"
+
+  [[module.mounts]]
+    source = "usage.md"
+    target = "content/usage-guides/usage.md"
+  [[module.mounts]]
+    source = "recipes.md"
+    target = "content/usage-guides/recipes.md"
+  [[module.mounts]]
+    source = "video.md"
+    target = "content/usage-guides/video.md"
+  [[module.mounts]]
+    source = "troubleshooting.md"
+    target = "content/usage-guides/troubleshooting.md"
+
+  [[module.mounts]]
+    source = "cli-reference.md"
+    target = "content/reference/cli-reference.md"
+  [[module.mounts]]
+    source = "faq.md"
+    target = "content/reference/faq.md"
+  [[module.mounts]]
+    source = "changelog.md"
+    target = "content/reference/changelog.md"
+
+  [[module.mounts]]
+    source = "architecture.md"
+    target = "content/internals/architecture.md"
+  [[module.mounts]]
+    source = "concepts.md"
+    target = "content/internals/concepts.md"
+  [[module.mounts]]
+    source = "detection.md"
+    target = "content/internals/detection.md"
+  [[module.mounts]]
+    source = "render-pipeline.md"
+    target = "content/internals/render-pipeline.md"
+  [[module.mounts]]
+    source = "video-render.md"
+    target = "content/internals/video-render.md"
+  [[module.mounts]]
+    source = "denoise-and-room-tone.md"
+    target = "content/internals/denoise-and-room-tone.md"
+  [[module.mounts]]
+    source = "transcription.md"
+    target = "content/internals/transcription.md"
+
+  # The repo-root CHANGELOG.md, read by the changelog shortcode
+  # (layouts/_shortcodes/changelog.html) for docs/changelog.md, so the file is
+  # not copied. A mount replaces Hugo's default one for its kind, so assets/
+  # is mounted again here.
+  [[module.mounts]]
+    source = "../CHANGELOG.md"
+    target = "assets/CHANGELOG.md"
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"

@@ -1,4 +1,9 @@
-# Troubleshooting: symptom → knob
+---
+title: Troubleshooting
+weight: 4
+movedAnchors:
+  troubleshooting-symptom--knob: "troubleshooting/"
+---
 
 Describe the bad result, find the fix. Each entry names the likely cause, the
 knob(s) to turn, and which way. For the mechanism behind a fix, follow the link;

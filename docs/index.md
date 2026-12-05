@@ -1,4 +1,8 @@
-# erm
+---
+title: erm
+movedAnchors:
+  erm: ""
+---
 
 **Strip disfluencies — `um`, `uh`, `er`, `erm`, `ah`, `hmm`, `mhm`, `mm`,
 `uh-huh`, plus any-length elongations like `ummmm` / `uhhhhh` — from recordings
@@ -45,12 +49,14 @@ erm validate input.wav cleaned.wav --cuts cuts.json
 The recommended loop is **`--dry-run` → read the cut list → render** — see the
 [tuning & workflow guide](usage.md) for how to use it well.
 
-!!! tip "GPU is optional"
-    Transcription runs on CPU by default and needs no extra setup. With
-    `--device auto` (the default), `erm` will use an NVIDIA GPU if the CUDA
-    runtime is present and otherwise fall back to CPU automatically. The full
-    flag list lives in the [CLI reference](cli-reference.md); GPU setup is in
-    [Installation](installation.md#transcription-device-gpu-vs-cpu).
+> [!TIP]
+> **GPU is optional**
+>
+> Transcription runs on CPU by default and needs no extra setup. With
+> `--device auto` (the default), `erm` will use an NVIDIA GPU if the CUDA
+> runtime is present and otherwise fall back to CPU automatically. The full
+> flag list lives in the [CLI reference](cli-reference.md); GPU setup is in
+> [Installation](installation.md#transcription-device-gpu-vs-cpu).
 
 ## Where to go next
 

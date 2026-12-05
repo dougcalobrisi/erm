@@ -1,6 +1,6 @@
 # erm Makefile
 
-.PHONY: all setup lint test test-cov docs-cli clean build build-python publish publish-python publish-test publish-dry-run sync-version help
+.PHONY: all setup lint test test-cov docs-cli docs-serve docs-build clean build build-python publish publish-python publish-test publish-dry-run sync-version help
 
 all: help
 
@@ -28,6 +28,15 @@ test-cov:
 # file and CI always agree.
 docs-cli:
 	uv run --python 3.13 python scripts/gen_cli_docs.py
+
+# Preview the docs site (Hugo; needs Hugo >= 0.158 and Go). See docs/README.md.
+docs-serve:
+	cd docs && hugo server
+
+# Build the docs site as CI does and check its links and anchors.
+docs-build:
+	cd docs && hugo --minify --printPathWarnings --panicOnWarning
+	uv run --no-project --python 3.13 python scripts/check-docs-links.py docs/public --hugo-config docs/hugo.toml
 
 # Remove build/dist artifacts
 clean:
@@ -72,6 +81,8 @@ help:
 	@echo ""
 	@echo "Docs:"
 	@echo "  docs-cli         Regenerate docs/cli-reference.md from the CLI parsers"
+	@echo "  docs-serve       Preview the docs site (Hugo + Go)"
+	@echo "  docs-build       Build the docs site and check its links"
 	@echo ""
 	@echo "Build & publish:"
 	@echo "  build            Build wheel + sdist into dist/"

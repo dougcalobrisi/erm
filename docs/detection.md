@@ -1,4 +1,9 @@
-# Detection: the four-pass filler pipeline
+---
+title: Detection
+weight: 3
+movedAnchors:
+  detection-the-four-pass-filler-pipeline: "detection/"
+---
 
 This documents how `erm` decides *what* to cut — the four detectors that run
 before refinement and rendering. The README's "How it works" step 2 summarizes

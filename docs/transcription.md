@@ -1,4 +1,9 @@
-# Transcription: Whisper, the verbatim prompt, and device fallback
+---
+title: Transcription
+weight: 7
+movedAnchors:
+  transcription-whisper-the-verbatim-prompt-and-device-fallback: "transcription/"
+---
 
 Transcription is the front of the pipeline: `faster-whisper` produces the
 word-level timestamps every detector builds on. The logic lives in

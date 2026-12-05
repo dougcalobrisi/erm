@@ -1,0 +1,67 @@
+{{- /*
+  hugo-book v0.16.0's partial, plus one fallback (marked below). The pages live side
+  by side in docs/ and link to each other as "detection.md", which is right on GitHub,
+  but hugo.toml mounts them into the menu groups (usage-guides/, reference/,
+  internals/), so a link from one group to another is not found relative to the page.
+  A bare file name that is not found that way resolves to the page of that file
+  name, if exactly one page has it; "index.md" is the home page. A page with no URL
+  (a menu group's _index.md renders no page) counts as not found, so the build fails
+  instead of writing an empty link. Compare with hugo-book's file when updating it.
+*/ -}}
+{{- $destination := .Destination -}}
+{{- $url := urls.Parse .Destination -}}
+
+{{- $isRemote := $url.IsAbs -}}
+{{- $isFragment := strings.HasPrefix .Destination "#" -}}
+
+{{- if and (not $isRemote) (not $isFragment) -}}
+  {{- $path := strings.TrimPrefix "./" $url.Path -}}
+  {{- $path = strings.TrimSuffix ".md" $path -}}
+  {{- $path = strings.TrimSuffix "/_index" $path -}}
+
+  {{- /* Added: the page found relative to this one, if it has a URL; else, for a bare
+       name, the home page ("index") or the one page whose file is named $path.md. */ -}}
+  {{- $targetPage := .Page.GetPage $path -}}
+  {{- if and $targetPage (not $targetPage.RelPermalink) -}}
+    {{- $targetPage = false -}}
+  {{- end -}}
+  {{- if and (not $targetPage) $path (not (strings.Contains $path "/")) -}}
+    {{- if eq $path "index" -}}
+      {{- $targetPage = site.Home -}}
+    {{- else -}}
+      {{- $sameNamePages := slice -}}
+      {{- range site.Pages -}}
+        {{- if and .File .RelPermalink (eq .File.LogicalName (printf "%s.md" $path)) -}}
+          {{- $sameNamePages = $sameNamePages | append . -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if eq (len $sameNamePages) 1 -}}
+        {{- $targetPage = index $sameNamePages 0 -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- with $targetPage -}}
+    {{- $destination = .RelPermalink -}}
+  {{- else with (.Page.Resources.Get $path) -}}
+    {{- $destination = .RelPermalink -}}
+  {{- else with (resources.Get $path) -}}
+    {{- $destination = .RelPermalink -}}
+  {{- else -}}
+    {{- $mode := .Page.Site.Params.BookPortableLinks -}}
+    {{- $message := printf "Reference '%s' not found in '%s'" .Destination .Page.RelPermalink -}}
+    {{- if eq $mode "warning" -}}
+    {{- warnf $message -}}
+    {{- else if eq $mode "error" -}}
+    {{- errorf $message -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- with $url.RawQuery -}}
+    {{- $destination = print $destination "?" . -}}
+  {{- end -}}
+  {{- with $url.Fragment -}}
+    {{- $destination = print $destination "#" . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $destination -}}

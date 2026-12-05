@@ -1,4 +1,9 @@
-# Usage guide: deciding and iterating
+---
+title: 'Tuning & workflow'
+weight: 1
+movedAnchors:
+  usage-guide-deciding-and-iterating: "usage/"
+---
 
 A practical guide to running `erm` well: which settings to pick up front, and how
 to tune efficiently. For the full flag list and defaults see the top-level
