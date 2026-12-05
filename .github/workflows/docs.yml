@@ -3,21 +3,38 @@ name: Docs
 on:
   push:
     branches: [main]
-    paths:
+    paths: &docs-paths
       - docs/**
-      - mkdocs.yml
+      # docs/changelog.md includes the repo-root changelog.
+      - CHANGELOG.md
+      - scripts/check-docs-links.py
       - .github/workflows/docs.yml
+  # Pull requests, and manual runs from any branch but main, only build and
+  # check the site; the upload and deploy are skipped.
+  pull_request:
+    branches: [main]
+    paths: *docs-paths
   workflow_dispatch:
 
+# The build job only reads the repository. Publishing rights are granted to
+# the deploy job alone (below).
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
-# Allow one concurrent deployment; don't cancel in-progress production deploys.
+# Runs that deploy (from main) share one group, and a running deploy is never
+# cancelled. Every other run has a group of its own, and a newer push to a
+# pull request cancels its older build.
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ (github.event_name != 'pull_request' && github.ref == 'refs/heads/main') && 'pages' || format('docs-{0}-{1}', github.event_name, github.ref) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Hugo 0.158.0 or later (hugo-book v0.16.0's minimum). HUGO_SHA256 is the
+  # checksum of hugo_<HUGO_VERSION>_linux-amd64.tar.gz from
+  # hugo_<HUGO_VERSION>_checksums.txt on the Hugo release page; change it
+  # together with HUGO_VERSION.
+  HUGO_VERSION: 0.160.0
+  HUGO_SHA256: 2c49f8f153b159ac81ee76ddeb126e913fadf8d5376a9ddc479e8772766dbde3
 
 jobs:
   build:
@@ -25,29 +42,53 @@ jobs:
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
 
-      - name: Install uv
-        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+      # The theme (hugo-book) and the shared doug.sh look (doug-sh-docs) are
+      # Hugo modules, pinned in docs/go.mod and docs/go.sum. Hugo needs Go to
+      # fetch them.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          enable-cache: true
+          go-version-file: docs/go.mod
+          cache-dependency-path: docs/go.sum
 
-      - name: Set up Python
-        run: uv python install 3.13
+      # From the release tarball, checksum-verified, rather than a third-party
+      # action. The standard build is enough; the site uses no SASS.
+      - name: Install Hugo ${{ env.HUGO_VERSION }}
+        run: |
+          set -euo pipefail
+          tarball="hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$tarball" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/${tarball}"
+          echo "${HUGO_SHA256}  $RUNNER_TEMP/${tarball}" | sha256sum --check --strict
+          tar -xzf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP" hugo
+          sudo install -m 0755 "$RUNNER_TEMP/hugo" /usr/local/bin/hugo
+          hugo version
 
+      # --panicOnWarning fails the build on any Hugo warning, and a link to a
+      # page that does not exist is an error (BookPortableLinks in
+      # docs/hugo.toml). baseURL comes from docs/hugo.toml and is not
+      # overridden: the site is served at doug.sh/docs/erm/, which proxies the
+      # Pages origin.
       - name: Build site
-        # --no-project --with installs MkDocs into a throwaway env without the
-        # project, so the static build never pulls erm's ASR/DSP runtime stack
-        # (faster-whisper, ctranslate2, onnxruntime, numba, scipy, …). Keep the
-        # version in sync with the `docs` extra in pyproject.toml.
-        run: uv run --no-project --with 'mkdocs-material>=9.5' mkdocs build --strict --site-dir _site
+        working-directory: docs
+        run: hugo --minify --printPathWarnings --panicOnWarning
+
+      # Hugo checks that a linked page exists, never that its #anchor does.
+      - name: Check internal links, resources and anchors
+        run: python3 scripts/check-docs-links.py docs/public --hugo-config docs/hugo.toml
 
       - name: Upload Pages artifact
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
-          path: _site
+          path: docs/public
 
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

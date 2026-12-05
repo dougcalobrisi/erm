@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The docs site is built with Hugo instead of MkDocs.** It uses
+  [doug-sh-docs](https://github.com/dougcalobrisi/doug-sh-docs), the look shared by the
+  doug.sh docs sites, over the hugo-book theme, both pinned as Hugo modules in
+  `docs/go.mod`. Every page keeps its URL and menu place, and the pages stay in `docs/`.
+  The menu titles are now each page's front-matter `title` and H1, so a page's longer
+  heading (*Detection: the four-pass filler pipeline*) reads as its menu title
+  (*Detection*). `mkdocs.yml` and the `docs` extra are gone; `make docs-serve` and
+  `make docs-build` preview and build the site (see `docs/README.md`), and CI builds it
+  and checks its links and anchors (`scripts/check-docs-links.py`) on pull requests.
+
 ## [0.4.0] - 2026-06-14
 
 ### Changed

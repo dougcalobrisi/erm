@@ -1,4 +1,7 @@
-# Denoise & room tone: the noise-floor layers
+---
+title: 'Denoise & room tone'
+weight: 6
+---
 
 `erm` touches the recording's background noise in two independent places: an
 optional `afftdn` denoise pass (`--denoise`), and a room-tone overlay

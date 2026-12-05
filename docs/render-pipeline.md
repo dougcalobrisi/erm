@@ -1,4 +1,7 @@
-# Render pipeline: boundaries → splices → modes → spacing
+---
+title: Render pipeline
+weight: 4
+---
 
 Once the four detectors (see [detection.md](detection.md)) have produced a list
 of raw cut spans, the render pipeline turns them into audio. In order:

@@ -1,4 +1,7 @@
-# Architecture overview
+---
+title: Architecture overview
+weight: 1
+---
 
 This is the map of how `erm` is put together — start here, then follow the links
 into each stage's design doc for the detail. For the vocabulary and the

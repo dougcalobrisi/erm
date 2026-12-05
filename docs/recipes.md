@@ -1,4 +1,7 @@
-# Recipes: command lines for common jobs
+---
+title: Recipes
+weight: 2
+---
 
 Copy-paste starting points for the situations that come up most. Each one notes
 *why* those flags. For the reasoning behind a setting, follow the links into

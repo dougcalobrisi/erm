@@ -1,0 +1,11 @@
+{{/*
+  The repo-root CHANGELOG.md as Markdown, for docs/changelog.md. hugo.toml mounts it
+  at assets/CHANGELOG.md. Call it as {{% changelog %}} so its headings are part of the
+  page (anchors, table of contents). Its first line, "# Changelog", is left out: the
+  page's front-matter title is already its H1. The build fails if the file is missing.
+*/}}
+{{- with resources.Get "CHANGELOG.md" -}}
+  {{- .Content | replaceRE `\A# [^\n]*\n+` "" -}}
+{{- else -}}
+  {{- errorf "changelog shortcode: CHANGELOG.md not found (hugo.toml mounts ../CHANGELOG.md at assets/CHANGELOG.md), in %s" $.Page.File.Path -}}
+{{- end -}}

@@ -1,4 +1,7 @@
-# FAQ
+---
+title: FAQ
+weight: 2
+---
 
 Short answers with pointers to the deeper docs.
 

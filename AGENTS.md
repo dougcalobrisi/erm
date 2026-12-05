@@ -73,6 +73,8 @@ See [`docs/troubleshooting.md`](docs/troubleshooting.md) (symptom → knob).
 - CLI entry point + all flags: `src/erm/cli.py`
 - Default filler list: `src/erm/fillers.py`
 - Tests: `pytest` (some marked `slow` need the Whisper model download).
+- Docs site: the `docs/*.md` pages, built with Hugo (`make docs-serve`,
+  `make docs-build`; needs Hugo and Go). See [`docs/README.md`](docs/README.md).
 - Packaging: `pyproject.toml`; release via `.github/workflows/release.yml`
   (publishes to PyPI, tags, pins `plugin.json`, then auto-bumps `main` to the
   next dev version — a minor bump by default, or the `next_version` input).
