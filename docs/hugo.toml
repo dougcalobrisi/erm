@@ -35,6 +35,8 @@ disableKinds = ["taxonomy", "term"]
   internals = "/:contentbasename/"
 
 [params]
+  # The home page's <title>, written for search results (doug-sh-docs v0.3.0+).
+  HomeTitle = "erm: Remove Ums and Uhs from Recordings, Locally"
   BookTheme = "auto"
   BookSection = "/"
   BookEditLink = "https://github.com/dougcalobrisi/erm/edit/main/docs/{{ .Path }}"
