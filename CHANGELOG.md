@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (*Detection*). `mkdocs.yml` and the `docs` extra are gone; `make docs-serve` and
   `make docs-build` preview and build the site (see `docs/README.md`), and CI builds it
   and checks its links and anchors (`scripts/check-docs-links.py`) on pull requests.
+- **The docs build fails when a published page address disappears.**
+  `docs/published-urls.txt` lists every page URL, and `scripts/check-docs-links.py`
+  compares it with the built site, so a page cannot move or go without a redirect.
 
 ### Fixed
 

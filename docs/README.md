@@ -34,6 +34,10 @@ as a single file (see below); restart it if a change does not show.
   (`BookPortableLinks`). Because the groups are folders on the site but not here,
   `layouts/_partials/docs/links/portable-link.html` also resolves a bare file name
   across groups. `scripts/check-docs-links.py` checks every `#anchor` after the build.
+- **Old addresses:** a page that moves keeps its old URL in `aliases:` in its front matter,
+  and a page that is removed leaves its URL in the `aliases:` of the nearest page.
+  `published-urls.txt` lists every page URL ever published; the build fails if one is
+  missing or a new page is not listed. Delete a line only to retire a URL on purpose.
 - **Callouts** are GitHub alerts (`> [!NOTE]`, `> [!TIP]`, `> [!WARNING]`). Diagrams
   are ```` ```mermaid ```` blocks. hugo-book's `details` shortcode makes a collapsible
   block.
